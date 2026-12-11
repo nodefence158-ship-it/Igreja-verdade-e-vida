@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Igreja Verdade e Vida - Campo Limpo Paulista</title>
+<meta name="description" content="Igreja Verdade e Vida em Campo Limpo Paulista. Cultos às quintas, 19h30, e aos domingos, 18h30. Rua Francisco Miguel, 105, Centro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --folha: #1f4e9c;
+    --folha-escura: #0f2b57;
+    --musgo: #e6eefa;
+    --ambar: #e9a23b;
+    --papel: #fbfcfe;
+    --tinta: #14203a;
+    --suave: #546079;
+    --serifa: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Nunito Sans", "Segoe UI", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    color: var(--tinta);
+    background: var(--papel);
+    line-height: 1.6;
+    font-size: 1.05rem;
+    padding-bottom: 76px;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(1040px, 100% - 40px); margin-inline: auto; }
+
+  /* ---------- topo ---------- */
+  .hero {
+    background: var(--folha-escura);
+    color: #fff;
+    padding: 28px 0 72px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cruz {
+    position: absolute;
+    right: clamp(20px, 9vw, 130px);
+    bottom: 40px;
+    width: clamp(130px, 24vw, 260px);
+    height: clamp(190px, 36vw, 390px);
+    background:
+      linear-gradient(var(--ambar), var(--ambar)) 50% 0 / 26px 100% no-repeat,
+      linear-gradient(var(--ambar), var(--ambar)) 50% 30% / 100% 26px no-repeat;
+    border-radius: 6px;
+    filter: drop-shadow(0 0 26px rgba(233,162,59,.55));
+    z-index: 1;
+  }
+  @media (max-width: 700px) {
+    .cruz { position: static; margin: 40px 0 0 8px; width: 110px; height: 170px;
+      background:
+        linear-gradient(var(--ambar), var(--ambar)) 50% 0 / 20px 100% no-repeat,
+        linear-gradient(var(--ambar), var(--ambar)) 50% 30% / 100% 20px no-repeat; }
+  }
+  .logo { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 3px solid var(--ambar); background: #fff; flex: none; }
+  .marca { font-family: var(--serifa); font-weight: 700; font-size: 1.15rem; letter-spacing: .2px; position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; }
+  .logo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 3px solid var(--ambar); background: #fff; flex: none; }
+  .marca small { display: block; font-family: var(--sans); font-weight: 400; font-size: .85rem; opacity: .75; }
+  .hero-corpo { padding-top: 64px; max-width: 640px; position: relative; z-index: 1; }
+  .hero h1 {
+    font-family: var(--serifa);
+    font-weight: 700;
+    font-size: clamp(2.5rem, 8vw, 4.6rem);
+    line-height: 1.05;
+    letter-spacing: -.02em;
+  }
+  .hero p.sub { margin-top: 18px; font-size: 1.15rem; max-width: 34ch; opacity: .9; }
+  .proximo {
+    margin-top: 34px;
+    display: inline-block;
+    background: var(--ambar);
+    color: #2a1c00;
+    border-radius: 14px;
+    padding: 14px 20px;
+    font-weight: 700;
+  }
+  .proximo span { display: block; font-weight: 600; font-size: .9rem; opacity: .8; }
+  .proximo strong { font-family: var(--serifa); font-size: 1.5rem; line-height: 1.2; }
+
+  /* ---------- seções ---------- */
+  section { padding: 64px 0 8px; }
+  h2 { font-family: var(--serifa); font-size: clamp(1.7rem, 4.5vw, 2.3rem); line-height: 1.15; margin-bottom: 18px; color: var(--folha-escura); }
+  .cultos { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .culto {
+    background: var(--musgo);
+    border-radius: 18px 18px 18px 4px;
+    padding: 26px 26px 24px;
+  }
+  .culto .dia { font-weight: 700; color: var(--folha); }
+  .culto .hora { font-family: var(--serifa); font-weight: 700; font-size: 3rem; line-height: 1.1; color: var(--folha-escura); }
+  .culto p { color: var(--suave); margin-top: 4px; }
+
+  .onde { display: grid; gap: 24px; grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 820px) { .onde { grid-template-columns: 1fr 1.2fr; } }
+  address { font-style: normal; font-size: 1.15rem; }
+  .mapa { border: 0; width: 100%; height: 300px; border-radius: 16px; background: var(--musgo); }
+  .botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .btn {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 12px 22px;
+    border-radius: 999px;
+    border: 2px solid var(--folha);
+    color: var(--folha);
+    transition: background .15s, color .15s;
+  }
+  .btn:hover { background: var(--folha); color: #fff; }
+  .btn.cheio { background: var(--folha); color: #fff; }
+  .btn.cheio:hover { background: var(--folha-escura); }
+
+  .eventos { list-style: none; border-top: 2px solid var(--folha-escura); }
+  .eventos li { display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px solid #d5dfd8; align-items: baseline; }
+  .eventos .data { font-family: var(--serifa); font-weight: 700; min-width: 5.2rem; color: var(--folha); }
+  .eventos .nome { font-weight: 700; }
+  .eventos .quando { display: block; font-weight: 400; color: var(--suave); font-size: .95rem; }
+  .nota { margin-top: 10px; font-size: .85rem; color: var(--suave); }
+
+  .acolhida {
+    margin-top: 72px;
+    background: var(--folha);
+    color: #fff;
+    padding: 56px 0;
+  }
+  .acolhida p { font-family: var(--serifa); font-size: clamp(1.4rem, 4vw, 2rem); line-height: 1.3; max-width: 24ch; }
+  .acolhida .btn { margin-top: 22px; border-color: #fff; color: #fff; }
+  .acolhida .btn:hover { background: #fff; color: var(--folha-escura); }
+
+  footer { padding: 28px 0 40px; color: var(--suave); font-size: .9rem; }
+
+  /* barra fixa no celular */
+  .barra {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: #fff;
+    border-top: 1px solid #d5dfd8;
+    display: flex; gap: 8px;
+    padding: 10px 12px;
+    z-index: 10;
+  }
+  .barra a { flex: 1; text-align: center; text-decoration: none; font-weight: 700; padding: 12px 8px; border-radius: 12px; background: var(--musgo); color: var(--folha-escura); }
+  .barra a:first-child { background: var(--folha); color: #fff; }
+  @media (min-width: 820px) { .barra { display: none; } body { padding-bottom: 0; } }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="marca">
+      <img class="logo" src="data:image/jpeg;base64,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" alt="Logo da Igreja Verdade e Vida">
+      <div>Igreja Verdade e Vida<small>Campo Limpo Paulista - SP</small></div>
+    </div>
+    <div class="hero-corpo">
+      <h1>Venha como você está.</h1>
+      <p class="sub">Todas as quintas e domingos, a porta está aberta para você e sua família.</p>
+      <div class="proximo" aria-live="polite">
+        <span>Próximo culto</span>
+        <strong id="proximo-culto">Quinta, 19h30</strong>
+      </div>
+    </div>
+    <div class="cruz" role="img" aria-label="Cruz"></div>
+  </div>
+</header>
+
+<main>
+  <section id="cultos">
+    <div class="wrap">
+      <h2>Horários dos cultos</h2>
+      <div class="cultos">
+        <div class="culto">
+          <div class="dia">Quinta-feira</div>
+          <div class="hora">19h30</div>
+          <p>Culto no meio da semana.</p>
+        </div>
+        <div class="culto">
+          <div class="dia">Domingo</div>
+          <div class="hora">18h30</div>
+          <p>Culto de domingo à noite.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="onde">
+    <div class="wrap">
+      <h2>Onde estamos</h2>
+      <div class="onde">
+        <div>
+          <address>
+            Rua Francisco Miguel, 105<br>
+            Centro, Campo Limpo Paulista - SP<br>
+            CEP 13230-001
+          </address>
+          <div class="botoes">
+            <a class="btn cheio" href="https://www.google.com/maps/search/?api=1&query=Rua+Francisco+Miguel+105+Centro+Campo+Limpo+Paulista+SP" target="_blank" rel="noopener">Abrir no mapa</a>
+            <a class="btn" href="https://www.instagram.com/igreja.verdade.e.vida/" target="_blank" rel="noopener">Instagram da igreja</a>
+            <a class="btn" id="btn-whats" href="#" target="_blank" rel="noopener" hidden>Chamar no WhatsApp</a>
+          </div>
+        </div>
+        <iframe class="mapa" title="Mapa da Igreja Verdade e Vida" loading="lazy"
+          src="https://www.google.com/maps?q=Rua+Francisco+Miguel+105+Centro+Campo+Limpo+Paulista+SP&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="eventos">
+    <div class="wrap">
+      <h2>Próximos eventos</h2>
+      <ul class="eventos" id="lista-eventos"></ul>
+      <p class="nota" id="nota-eventos" hidden>Eventos de exemplo. A igreja atualiza a programação real.</p>
+    </div>
+  </section>
+
+  <div class="acolhida">
+    <div class="wrap">
+      <p>Ficou com alguma dúvida? Fale com a gente.</p>
+      <a class="btn" href="https://www.instagram.com/igreja.verdade.e.vida/" target="_blank" rel="noopener">Enviar mensagem no Instagram</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Igreja Verdade e Vida, Campo Limpo Paulista - SP.<br>
+    Página criada por Elicardo Valentino de Oliveira Junior como projeto de extensão universitária.
+  </div>
+</footer>
+
+<nav class="barra" aria-label="Atalhos">
+  <a href="https://www.google.com/maps/search/?api=1&query=Rua+Francisco+Miguel+105+Centro+Campo+Limpo+Paulista+SP" target="_blank" rel="noopener">Como chegar</a>
+  <a href="https://www.instagram.com/igreja.verdade.e.vida/" target="_blank" rel="noopener">Instagram</a>
+</nav>
+
+<script>
+  /* ============================================================
+     EDITE AQUI: eventos da igreja
+     Para cada evento, copie uma linha e mude data, nome e quando.
+     Quando colocar os eventos reais, troque EVENTOS_SAO_EXEMPLO para false.
+     ============================================================ */
+  var EVENTOS_SAO_EXEMPLO = true;
+  var EVENTOS = [
+    { data: "17/12", nome: "Culto de ação de graças", quando: "Quinta-feira, 19h30" },
+    { data: "20/12", nome: "Culto de Natal",          quando: "Domingo, 18h30" },
+    { data: "31/12", nome: "Culto de virada de ano",  quando: "Quinta-feira, 19h30" }
+  ];
+
+  (function () {
+    var ul = document.getElementById("lista-eventos");
+    EVENTOS.forEach(function (e) {
+      var li = document.createElement("li");
+      var d = document.createElement("span"); d.className = "data"; d.textContent = e.data;
+      var n = document.createElement("span"); n.className = "nome"; n.textContent = e.nome;
+      var q = document.createElement("span"); q.className = "quando"; q.textContent = e.quando;
+      n.appendChild(q); li.appendChild(d); li.appendChild(n); ul.appendChild(li);
+    });
+    document.getElementById("nota-eventos").hidden = !EVENTOS_SAO_EXEMPLO;
+  })();
+</script>
+<script>
+  // Quando a igreja tiver um WhatsApp, escreva o número com DDD, só dígitos. Ex.: "5511999999999"
+  var WHATSAPP = "";
+  if (WHATSAPP) {
+    var b = document.getElementById("btn-whats");
+    b.href = "https://wa.me/" + WHATSAPP;
+    b.hidden = false;
+  }
+
+  // Calcula o próximo culto (quinta 19h30 ou domingo 18h30)
+  (function () {
+    var cultos = [{ dow: 4, h: 19, m: 30, nome: "Quinta" }, { dow: 0, h: 18, m: 30, nome: "Domingo" }];
+    var agora = new Date();
+    var melhor = null;
+    cultos.forEach(function (c) {
+      var d = new Date(agora);
+      d.setHours(c.h, c.m, 0, 0);
+      var diff = (c.dow - agora.getDay() + 7) % 7;
+      d.setDate(agora.getDate() + diff);
+      if (d <= agora) d.setDate(d.getDate() + 7);
+      if (!melhor || d < melhor.data) melhor = { data: d, c: c };
+    });
+    var hoje = melhor.data.toDateString() === agora.toDateString();
+    var amanha = new Date(agora); amanha.setDate(agora.getDate() + 1);
+    var texto = hoje ? "Hoje" : (melhor.data.toDateString() === amanha.toDateString() ? "Amanhã" : melhor.c.nome);
+    var hora = melhor.c.h + "h" + String(melhor.c.m).padStart(2, "0");
+    document.getElementById("proximo-culto").textContent = texto + (hoje || texto === "Amanhã" ? " (" + melhor.c.nome.toLowerCase() + ")" : "") + ", " + hora;
+  })();
+</script>
+</body>
+</html>
